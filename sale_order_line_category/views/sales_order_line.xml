@@ -1,0 +1,85 @@
+<odoo>
+
+    <record id="view_order_form_line_inherit_budget_cost" model="ir.ui.view">
+        <field name="name">sale.order.line.inject.budget.cost</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='order_line']/list/field[@name='name']" position="after">
+                <field name="duration" optional="show"/>
+                <field name="pricing_grace_date" optional="show"/>
+                <field name="delivery_date" optional="show"/>
+                <field name="execution_grace_date" readonly="1" optional="show"/>
+                <field name="execution_duration" readonly="1" optional="show"/>
+                <field name="budget_cost" readonly="1" optional="show" />
+
+                <field name="unit_budget" readonly="1" optional="show"/>
+
+                <field name="budget_cost_result" optional="show" />
+
+                <field name="result_unit" readonly="1" optional="show"/>
+                <field name="purchased_qty" optional="show"/>
+                <field name="purchased_amount" optional="show"/>
+
+                <field name="margin_bug" readonly="1" optional="show"/>
+
+
+                <field name="margin_bug_pct" widget="percentage" readonly="1" invisible="price_subtotal == 0"/>
+
+
+
+            </xpath>
+
+            <xpath expr="//field[@name='order_line']/form//field[@name='product_id']" position="after">
+                <field name="budget_cost"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="sale_order_line_move_qty_after_product" model="ir.ui.view">
+        <field name="name">sale.order.line.move.qty.before.duration</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- 1️⃣ احذف الكمية من مكانها -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_uom_qty']" position="replace"/>
+
+            <!-- 2️⃣ حطها قبل duration -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='duration']" position="before">
+                <field name="product_uom_qty"/>
+            </xpath>
+
+        </field>
+    </record>
+    <record id="sale_order_line_move_price_unit" model="ir.ui.view">
+        <field name="name">sale.order.line.move.price.unit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- 1️⃣ نشيل Unit Price من مكانه -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='price_unit']" position="replace"/>
+
+            <!-- 2️⃣ نحطه بعد duration -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='duration']" position="after">
+                <field name="price_unit"/>
+            </xpath>
+
+        </field>
+    </record>
+
+<!--    <record id="sale_order_form_add_budget_result" model="ir.ui.view">-->
+<!--        <field name="name">sale.order.form.add.budget.result</field>-->
+<!--        <field name="model">sale.order</field>-->
+<!--        <field name="inherit_id" ref="sale.view_order_form"/>-->
+<!--        <field name="arch" type="xml">-->
+<!--          <xpath expr="//field[@name='order_line']//list//field[@name='budget_cost']" position="after">-->
+<!--            <field name="budget_cost_result" optional="show"/>-->
+<!--          </xpath>-->
+<!--        </field>-->
+<!--      </record>-->
+
+
+</odoo>

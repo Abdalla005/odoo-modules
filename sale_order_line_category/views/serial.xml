@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_picking_form_inherit_project_serial"
+            model="ir.ui.view">
+        <field name="name">stock.picking.form.project.serial.button</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+
+                <button name="action_load_project_serials"
+                        type="object"
+                        string="Load Project Serials"
+                        class="btn-primary"
+                        invisible="picking_type_code != 'outgoing' or state in ['done','cancel']"/>
+
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
+

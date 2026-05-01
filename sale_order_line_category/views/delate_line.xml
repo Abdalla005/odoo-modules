@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- فورم Budget: Project & Budgeted تحت Budget Type فقط، ومتشالين من الـ lines -->
+    <record id="view_budget_analytic_form_inherit_project_budget" model="ir.ui.view">
+        <field name="name">budget.analytic.view.form.project.budget</field>
+        <field name="model">budget.analytic</field>
+        <field name="inherit_id" ref="account_budget.view_budget_analytic_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Project و Budgeted تحت Budget Type في الهيدر -->
+            <xpath expr="//field[@name='budget_type']" position="after">
+                <group>
+<!--                    <field name="account_id"/>-->
+<!--                    <field name="budget_amount"/>-->
+                    <field name="task_id"/>
+                </group>
+            </xpath>
+
+<!--            &lt;!&ndash; حذف عمود Project من Budget Lines &ndash;&gt;-->
+<!--            <xpath expr="//field[@name='budget_line_ids']/list/field[@name='account_id']"-->
+<!--                   position="replace"/>-->
+
+<!--            &lt;!&ndash; حذف عمود Budgeted من Budget Lines &ndash;&gt;-->
+<!--            <xpath expr="//field[@name='budget_line_ids']/list/field[@name='budget_amount']"-->
+<!--                   position="replace"/>-->
+
+        </field>
+    </record>
+
+</odoo>

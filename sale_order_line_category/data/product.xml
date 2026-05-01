@@ -1,0 +1,10 @@
+<odoo noupdate="1">
+
+    <record id="product_agency_fees" model="product.product">
+        <field name="name">Agency Fees</field>
+        <field name="type">service</field>
+        <field name="sale_ok">True</field>
+        <field name="purchase_ok">False</field>
+    </record>
+
+</odoo>

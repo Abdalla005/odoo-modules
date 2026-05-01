@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Task: Category Products + Lock/Unlock -->
+    <record id="view_task_form_category_products" model="ir.ui.view">
+        <field name="name">project.task.form.category.products</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+
+            <!-- زرارين في الهيدر (بدون attrs) -->
+            <xpath expr="//header" position="inside">
+                <field name="is_budget_locked" invisible="1"/>
+
+                <button name="action_lock_budget"
+                        type="object"
+                        string="Lock Budget"
+                        class="btn-danger"
+                        groups="sale_order_line_category.group_budget_lock_manager"
+                        invisible="is_budget_locked"/>
+
+                <button name="action_unlock_budget"
+                        type="object"
+                        string="Unlock Budget"
+                        class="btn-success"
+                        groups="sale_order_line_category.group_budget_lock_manager"
+                        invisible="not is_budget_locked"/>
+            </xpath>
+
+            <!-- صفحة Category Products -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Category Products" name="category_products">
+                    <group>
+                        <field name="product_categ_id"/>
+                    </group>
+
+                    <field name="sale_order_line_ids"
+                           context="{'from_task_category_products': True}"
+                           options="{'no_delete': True}"
+                           readonly="is_budget_locked">
+                        <list editable="bottom">
+                            <field name="product_id" readonly="1"/>
+                            <field name="budget_cost" readonly="1"/>
+                            <field name="unit"/>
+                            <field name="duration"/>
+                            <field name="purchased_qty" optional="show"/>
+                            <field name="purchased_amount" optional="show"/>
+                            <field name="execution_duration" optional="show"/>
+                            <field name="delivery_date" optional="show" readonly="1"/>
+                            <field name="product_uom_qty" readonly="1"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- Project: Start/End readonly (خليتها نسخة واحدة فقط) -->
+    <record id="view_project_project_form_deadline" model="ir.ui.view">
+        <field name="name">project.project.form.deadline</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_start']" position="replace">
+                <field name="date_start" string="Start Date" readonly="1"/>
+                <field name="date" string="End Date" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sale Order: نفس شغلك القديم -->
+    <record id="view_order_form_deadline" model="ir.ui.view">
+        <field name="name">sale.order.form.deadline</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="99"/>
+        <field name="arch" type="xml">
+
+            <!-- 1) امسح كل ظهور قديم لـ Project و Delivery Date -->
+            <xpath expr="//field[@name='project_id']" position="replace"/>
+            <xpath expr="//field[@name='commitment_date']" position="replace"/>
+
+            <!-- 2) حط Project + Delivery Date تحت Quotation Template -->
+            <xpath expr="//field[@name='sale_order_template_ids'] | //field[@name='sale_order_template_id']"
+                   position="after">
+                <field name="project_id"/>
+                <field name="commitment_date"/>
+            </xpath>
+
+            <!-- 3) حط Start / End Date تحت Payment Terms -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="project_date_start"/>
+                <field name="project_date_end"/>
+                <field name="Reference"/>
+            </xpath>
+
+        </field>
+    </record>
+    <odoo>
+  <record id="view_order_form_add_total_margin_bug" model="ir.ui.view">
+    <field name="name">sale.order.form.add.total.margin.bug</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml">
+
+      <!-- إضافة Total Margin Bug تحت التوتال -->
+        <xpath expr="//field[@name='tax_totals']" position="after">
+
+              <div class="o_total_summary_separator my-2"/>
+
+              <div class="o_total_summary">
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Total Margin Bug</span>
+                  <span class="fw-bold">
+                    <field name="total_margin_bug" nolabel="1" readonly="1"/>
+                  </span>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                  <span class="text-muted">Margin Bug %</span>
+
+                  <span class="fw-bold">
+                    <field name="total_profit_percent" widget="percentage" nolabel="1" readonly="1" string="Total Margin Bug %"/>
+                  </span>
+                </div>
+              </div>
+
+            </xpath>
+
+
+
+    </field>
+  </record>
+    <record id="view_order_form_add_documents_tab" model="ir.ui.view">
+        <field name="name">sale.order.form.add.documents.tab</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="documents" string="Document">
+                    <group>
+                        <field name="document_ids" widget="many2many_binary" readonly="state in ('sale','done')"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
+
+
+</odoo>

@@ -1,0 +1,62 @@
+<odoo>
+    <record id="view_product_category_form_inherit_employee_under_name" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.employee.under.name</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- ✅ ضيف الموظف تحت الاسم مباشرة -->
+            <xpath expr="//field[@name='name']" position="after">
+                <group>
+                    <field name="responsible_user_id"/>
+                </group>
+            </xpath>
+
+
+        </field>
+    </record>
+    <record id="view_product_category_form_inherit_so_percent" model="ir.ui.view">
+        <field name="name">product.category.form.inherit.so.percent</field>
+        <field name="model">product.category</field>
+        <field name="inherit_id" ref="product.product_category_form_view"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='parent_id']" position="after">
+
+                <group string="Employee % per Project (SO)">
+
+                    <!-- ✅ Scroll container -->
+                    <div style="max-height: 250px; overflow-y: auto;">
+                        <field name="so_percentage_ids">
+                            <list editable="bottom" limit="6">
+                                <field name="sale_order_id"/>
+                                <field name="employee_percentage"/>
+                            </list>
+                        </field>
+                    </div>
+
+                </group>
+
+            </xpath>
+
+        </field>
+    </record>
+
+        <record id="sale_order_form_add_percentage" model="ir.ui.view">
+            <field name="name">sale.order.form.add.percentage</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//header/button[@name='action_confirm']" position="before">
+                    <button name="action_add_percentage"
+                            type="object"
+                            string="Add Percentage"
+                            class="btn-primary"
+                            />
+                </xpath>
+
+            </field>
+        </record>
+
+</odoo>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="project_task_hide_timesheet_warning" model="ir.ui.view">
+        <field name="name">project.task.hide.timesheet.warning</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <!-- Remove the warning banner area (timesheet inactive analytic account banner) -->
+            <xpath expr="//t[@name='warning_section']" position="replace"/>
+
+        </field>
+    </record>
+</odoo>

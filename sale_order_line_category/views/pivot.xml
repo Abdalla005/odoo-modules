@@ -1,0 +1,58 @@
+<odoo>
+    <!-- Pivot على budget.project.line -->
+    <record id="view_budget_project_line_pivot" model="ir.ui.view">
+        <field name="name">budget.project.line.pivot</field>
+        <field name="model">budget.project.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Budget by Product">
+                <field name="budget_analytic_id" type="row"/>
+                <field name="task_id" type="row"/>
+                <field name="product_ids" type="row"/>
+
+                <field name="budget_cost" type="measure"/>
+                <field name="purchased_amount" type="measure"/>
+                <field name="remaining_budget" type="measure"/>
+
+            </pivot>
+
+        </field>
+    </record>
+    <record id="view_sale_order_line_pivot_custom" model="ir.ui.view">
+        <field name="name">sale.order.line.pivot.custom</field>
+        <field name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+
+                <pivot string="Sales Analysis">
+
+                    <field name="product_id" type="row"/>
+                    <field name="order_id" type="row"/>
+
+                    <!-- Expected Sale -->
+                    <field name="budget_cost_result" type="measure"/>
+
+                    <!-- Actual Sale -->
+                    <field name="price_subtotal" type="measure"/>
+
+                    <!-- New fields -->
+                    <field name="actual_margin" type="measure"/>
+                    <field name="budget_margin" type="measure"/>
+
+                </pivot>
+
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_budget_project_line_pivot" model="ir.actions.act_window">
+        <field name="name">Budget by Product</field>
+        <field name="res_model">budget.project.line</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="view_id" ref="view_budget_project_line_pivot"/>
+    </record>
+
+    <!-- Menu (اختياري) -->
+    <menuitem id="menu_budget_project_line_pivot"
+              name="Budget by Product"
+              parent="account.menu_finance_reports"
+              action="action_budget_project_line_pivot"/>
+</odoo>

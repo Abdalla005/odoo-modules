@@ -1,0 +1,26 @@
+<odoo>
+
+    <record id="view_task_form_control_team_tab" model="ir.ui.view">
+        <field name="name">project.task.control.team.tab</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Control Team">
+
+                    <field name="control_team_line_ids" readonly="1">
+                        <list editable="bottom">
+                            <field name="product_id"/>
+                            <field name="quantity"/>
+                            <field name="location"/>
+                        </list>
+                    </field>
+
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>

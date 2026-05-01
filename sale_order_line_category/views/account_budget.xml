@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- تاب جديدة فيها لاينز (Budget Lines) بشكل مخصص -->
+    <record id="view_budget_analytic_form_inherit_project_tab" model="ir.ui.view">
+        <field name="name">budget.analytic.view.form.project.tab</field>
+        <field name="model">budget.analytic</field>
+        <field name="inherit_id" ref="account_budget.view_budget_analytic_form"/>
+        <field name="arch" type="xml">
+
+            <!-- نضيف صفحة قبل صفحة الـ Budget Lines الأصلية -->
+            <xpath expr="//notebook/page[.//field[@name='budget_line_ids']]" position="before">
+                <page string="Project / Task Lines">
+                    <!-- نفس الـ one2many budget_line_ids لكن بليستة مخصصة -->
+                    <field name="project_task_line_ids">
+                        <list editable="bottom">
+                            <field name="product_ids" />
+                            <field name="budget_cost" />
+                        </list>
+                        <form>
+                            <group>
+                                <field name="product_ids" />
+                                <field name="budget_cost" />
+
+
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+
+
+
+     <record id="view_task_form_inherit_grace_dates" model="ir.ui.view">
+        <field name="name">project.task.form.grace.dates</field>
+        <field name="model">project.task</field>
+        <!-- خليك متأكد من الـ external id الظاهر عندك في الشاشة -->
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+
+            <!-- مثال بسيط: نضيف جروب جديد جوه أول group في الـ sheet -->
+            <xpath expr="//sheet/group" position="inside">
+                <group string="Grace Periods">
+                    <field name="pricing_grace_date" readonly="1"/>
+                    <field name="execution_grace_date"/>
+
+                    <button name="action_push_execution_grace_to_so"
+                            type="object"
+                            string="Push Execution Grace to SO"
+                            class="btn-primary"/>
+                            attrs="{'invisible': [('execution_grace_period', '=', 0)]}"/>
+
+                </group>
+            </xpath>
+
+
+
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_budget_project_line_user,access_budget_project_line_user,model_budget_project_line,account.group_account_user,1,1,1,1
+access_budget_project_line_manager,access_budget_project_line_manager,model_budget_project_line,account.group_account_manager,1,1,1,1
+access_product_category_so_percentage_user,access_product_category_so_percentage_user,model_product_category_so_percentage,base.group_user,1,1,1,1
+access_sale_order_asher_location_line,sale.order.asher.location.line,model_sale_order_asher_location_line,,1,1,1,1
+access_purchase_order_custody_line,purchase.order.custody.line,model_purchase_order_custody_line,,1,1,1,1
+access_purchase_custody_payment_line,purchase.custody.payment.line,model_purchase_custody_payment_line,,1,1,1,1
+access_purchase_budget_override_wizard,purchase.budget.override.wizard,model_purchase_budget_override_wizard,base.group_user,1,1,1,1
+access_expense_budget_warning,expense.budget.warning,model_expense_budget_warning,base.group_user,1,1,1,1
+access_sale_budget_warning,sale.budget.warning,model_sale_budget_warning,base.group_user,1,1,1,1

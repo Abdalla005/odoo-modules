@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- ========================= -->
+    <!-- Customer (Partner) Form   -->
+    <!-- ========================= -->
+    <record id="view_partner_form_move_client_fields" model="ir.ui.view">
+        <field name="name">res.partner.form.move.client.fields</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+
+            <!-- تحت Phone مباشرة ننشئ Group جديد منظم -->
+            <xpath expr="//field[@name='phone']" position="after">
+
+                <group col="2">
+                    <field name="x_client_ref" string="Client Number"/>
+                    <field name="x_trade_count" string="Trade Count" readonly="1"/>
+                    <field name="is_customer_numbered" string="Client"/>
+                </group>
+
+            </xpath>
+
+        </field>
+    </record>
+    <!-- ========================= -->
+    <!-- Sale Order Form View      -->
+    <!-- ========================= -->
+    <record id="view_sale_order_form_add_custom_ref" model="ir.ui.view">
+        <field name="name">sale.order.form.add.custom.ref</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Add field in sheet -->
+            <xpath expr="//sheet//group" position="inside">
+                <field name="x_custom_ref" readonly="1"/>
+            </xpath>
+
+        </field>
+    </record>
+
+
+    <!-- Sale Order list View      -->
+
+    <record id="view_sale_order_form_replace_title_with_custom_ref" model="ir.ui.view">
+        <field name="name">sale.order.form.replace.title.custom.ref</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Replace the main title (S00029) with x_custom_ref -->
+            <xpath expr="//h1/field[@name='name']" position="replace">
+                <h1>
+                    <field name="x_custom_ref" readonly="1"/>
+                </h1>
+            </xpath>
+
+        </field>
+    </record>
+    
+
+</odoo>

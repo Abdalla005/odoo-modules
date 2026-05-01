@@ -1,0 +1,58 @@
+    <odoo>
+
+    <!-- 1) Sale Order: field في الهيدر -->
+    <record id="view_order_form_agency_tax" model="ir.ui.view">
+        <field name="name">sale.order.form.agency.tax</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- تحت Payment Terms مباشرة -->
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="agency_tax_id"
+                       options="{'no_create': True}"
+                       placeholder="Select agency tax (applied to all lines)"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2) Account Tax: checkbox على شاشة الضريبة -->
+    <record id="view_tax_form_add_agency_checkbox" model="ir.ui.view">
+        <field name="name">account.tax.form.add.agency.checkbox</field>
+        <field name="model">account.tax</field>
+        <field name="inherit_id" ref="account.view_tax_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type_tax_use']" position="after">
+                <field name="is_agency_tax"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 3) IMPORTANT: امنع اختيار Agency taxes من سطور الـ SO -->
+    <record id="sale_order_hide_agency_taxes_from_lines" model="ir.ui.view">
+        <field name="name">sale.order.hide.agency.taxes.from.lines</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//field[@name='tax_id']" position="attributes">
+                <!-- ✅ taxes اللي is_agency_tax=True مش هتظهر في line -->
+                <attribute name="domain">[('type_tax_use','in',('sale','none')), ('is_agency_tax','=',False)]</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_hide_agency_taxes_from_lines" model="ir.ui.view">
+        <field name="name">sale.order.hide.agency.taxes.from.lines</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="2000"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//field[@name='tax_id']" position="attributes">
+                <!-- فلترة نهائية -->
+                <attribute name="domain">[('type_tax_use','in',('sale','none')), ('is_agency_tax','=',False)]</attribute>
+
+                <!-- (اختياري لكن قوي) يفعّل name_search لو عندك بايثون، لو مش عندك مش هيضر -->
+                <attribute name="context">{'hide_agency_tax_from_line': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

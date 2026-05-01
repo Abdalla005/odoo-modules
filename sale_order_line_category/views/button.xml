@@ -1,0 +1,19 @@
+<odoo>
+    <record id="budget_analytic_form_inherit_products_button" model="ir.ui.view">
+        <field name="name">budget.analytic.view.form.products.button</field>
+        <field name="model">budget.analytic</field>
+        <field name="inherit_id" ref="account_budget.view_budget_analytic_form"/>
+
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_view_budget_products"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fa-cubes"
+                            string="Products"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

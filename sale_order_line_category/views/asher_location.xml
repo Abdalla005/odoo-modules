@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_sale_order_form_inherit_asher_location" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.asher.location</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Asher Location">
+                    <field name="asher_location_line_ids">
+                        <list editable="bottom">
+
+                            <field name="product_id"
+                                   domain="[('id', 'in', parent.allowed_asher_product_ids)]"/>
+                            <field name="quantity"/>
+                            <field name="location"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

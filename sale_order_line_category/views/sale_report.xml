@@ -1,0 +1,22 @@
+<odoo>
+    <record id="sale_report_view_inherit_dates" model="ir.ui.view">
+        <field name="name">sale.report.inherit.extra.fields</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='date']" position="after">
+                <field name="project_date_start"/>
+                <field name="project_date_end"/>
+                <field name="commitment_date"/>
+                <field name="purchased_qty"/>
+                <field name="purchased_amount"/>
+<!--                <field name="purchased_total"/>-->
+                <field name="invoice_status_custom"/>
+                <field name="reference"/>
+            </xpath>
+
+        </field>
+    </record>
+
+</odoo>
